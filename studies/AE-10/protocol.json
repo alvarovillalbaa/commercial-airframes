@@ -1,0 +1,94 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-13",
+  "evidence": "Offline finite sensitivity study. No physical qualification or population inference.",
+  "runtime": "Python 3.12 standard library. No network, provider calls, random sampling or spend.",
+  "retention": "No substitutions. Record all scheduled cases including infeasible and unsupported outcomes. Abort on invariant breach. First capture is exclusive. Change a frozen method only in a successor.",
+  "study": "AE-10",
+  "hypothesis": "Both novel airframes reduce full-mission fuel energy per passenger-km by at least 5% relative to tube-and-wing on every common hydrocarbon mission after structural penalties and a folded-span gate limit.",
+  "boundary": "Commercial 180 passengers with bags at 100 kg each, equal service and technology vintage. Constant cruise L/D, net thrust work at fixed Mach proxy, full climb increment and flown distance reserve. Excludes real aircraft and airport suitability. All engineering and price inputs hypothetical.",
+  "pilot_routes_km": [
+    1200
+  ],
+  "main_routes_km": [
+    500,
+    1500,
+    3000,
+    5000
+  ],
+  "reserve_km": 350,
+  "climb_m": 10000,
+  "passengers": 180,
+  "kg_per_passenger": 100,
+  "mass_limit_kg": 81000,
+  "installed_storage_m3": 32,
+  "gate_limit_m": 36,
+  "geometry": {
+    "tube": {
+      "base_kg": 42000,
+      "ld": 17,
+      "span_m": 35.8,
+      "gate_m": 35.8,
+      "fold_kg": 0
+    },
+    "slender": {
+      "base_kg": 43300,
+      "ld": 19.2,
+      "span_m": 44,
+      "gate_m": 35.8,
+      "fold_kg": 600
+    },
+    "blended": {
+      "base_kg": 44100,
+      "ld": 21.5,
+      "span_m": 47,
+      "gate_m": 36,
+      "fold_kg": 950
+    }
+  },
+  "technology": {
+    "jet": {
+      "efficiency": 0.36,
+      "LHV_MJ_kg": 43,
+      "density_kg_m3": 800,
+      "tank_kg_kg": 0.05,
+      "volume_fraction": 0.06,
+      "EUR_kg": 0.8
+    },
+    "hydrogen_jet": {
+      "efficiency": 0.36,
+      "LHV_MJ_kg": 120,
+      "density_kg_m3": 71,
+      "tank_kg_kg": 2.5,
+      "volume_fraction": 0.4,
+      "EUR_kg": 6
+    },
+    "battery_fan": {
+      "efficiency": 0.75,
+      "usable_MJ_kg": 1.8,
+      "density_kg_m3": 1400,
+      "tank_kg_kg": 0.1,
+      "volume_fraction": 0.1,
+      "EUR_kWh": 0.18
+    }
+  },
+  "scenarios": {
+    "design": {
+      "novel_structure_factor": 1,
+      "novel_ld_factor": 1
+    },
+    "weight_growth": {
+      "novel_structure_factor": 1.1,
+      "novel_ld_factor": 1
+    },
+    "off_design": {
+      "novel_structure_factor": 1.05,
+      "novel_ld_factor": 0.92
+    },
+    "no_fold": {
+      "novel_structure_factor": 1,
+      "novel_ld_factor": 1
+    }
+  },
+  "analysis": "Pilot uses design values. Main enumerates all technologies and all scenarios including unfolded airport incompatibility. Fuel burn decreases in-flight mass. Electric batteries retain mass. Compare against a separately iterated mass closure, threshold 1e-8 relative. Report no common support separately. All cabin layouts, actual egress, stability, aeroelasticity, cost of infrastructure and qualification unknown."
+}
